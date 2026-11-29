@@ -7,6 +7,8 @@
 源码与完整文档（独立仓库）：**https://github.com/Logicx200/rocket-ballistic-toolkit**
 免安装版下载：**https://github.com/Logicx200/rocket-ballistic-toolkit/releases/latest**
 
+**作者（同等贡献）**：Logicx200（[@Logicx200](https://github.com/Logicx200)）· Proxima_Kerman（[@ProximaKerman](https://github.com/ProximaKerman)）——主要算法由 Proxima_Kerman 提供；两位作者对项目贡献**同级**，详见 [AUTHORS.md](https://github.com/Logicx200/rocket-ballistic-toolkit/blob/main/AUTHORS.md)。
+
 ![北京观测示例：太原 LC-9 发射、北京观测的全国最大高度角地图](figures/map_beijing.png)
 
 > 展示图统一使用「北京」作为**观测地点**：发射工位是真实的太原卫星发射中心 LC-9
