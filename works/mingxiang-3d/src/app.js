@@ -277,7 +277,7 @@ function renderView(moving){
  ren.info.reset();ren.render(scene,cam);diagnostics();
 }
 async function load(){
- if(!window.DecompressionStream)throw Error('浏览器不支持离线解压');const zipped=await modelPayload();progress.value=29;
+ if(!window.DecompressionStream)throw Error('浏览器不支持离线解压');const zipped=await modelPayload();progress.value=74;
  const buf=await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
  const src=new DataView(buf),size=src.getUint32(12,true);let doc=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,size)));
  // Convert standard repeated GLB nodes to fast local GPU instancing for the web view.
@@ -285,7 +285,7 @@ async function load(){
  for(let j of tr.children){let n=doc.nodes[j],a=batch.get(n.mesh)||[];a.push(new T.Matrix4().compose(new V(...n.translation),new T.Quaternion(...n.rotation),new V(...n.scale)));batch.set(n.mesh,a)}
  doc.nodes.length=idx;for(let [mesh,a] of batch){roots.push(doc.nodes.length);doc.nodes.push({name:'proto'+mesh,mesh,extras:{treeId:mesh,species:Number(doc.meshes[mesh].name?.slice(4))}})}
  let json=new TextEncoder().encode(JSON.stringify(doc));if(json.length>size)throw Error('树木批处理失败');let dst=new Uint8Array(buf,20,size);dst.fill(32);dst.set(json);
- progress.value=53;status.textContent='正在载入建筑、绿化与铺地…';const gltf=await new GLTFLoader().parseAsync(buf,'');land=gltf.scene;
+ progress.value=84;status.textContent='正在载入建筑、绿化与铺地…';const gltf=await new GLTFLoader().parseAsync(buf,'');land=gltf.scene;
  makeGroves(batch);
  scene.add(land);land.updateMatrixWorld(true);const cache=new Map();land.traverse(o=>{if(!o.isMesh)return;let m=o.material;if(planet.attach(o,m))return;if(!cache.has(m)){
    const mat=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:true,side:T.DoubleSide,name:m.name});if(mat.map){mat.map.minFilter=T.LinearMipmapLinearFilter;mat.map.magFilter=T.LinearFilter;mat.map.generateMipmaps=true;textures.add(mat.map)}
@@ -298,5 +298,5 @@ async function load(){
  const shader={...s,fragmentShader:s.fragmentShader.replace('vec4 base = texture2DProj( tDiffuse, vUv );','vec4 uv=vUv;vec2 p=uv.xy/uv.w;uv.y+=uv.w*.0014*sin(1751.*p.y+3.*sin(43.*p.x));vec4 base=texture2DProj(tDiffuse,uv);').replace('blendOverlay( base.rgb, color )','mix(vec3(.041,.197,.213),base.rgb*vec3(.79,.91,.96),.58)')};
  mirror=new Reflector(g,{textureWidth:960,textureHeight:576,clipBias:.001,multisample:0,shader});if(!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))mirror.getRenderTarget().texture.type=T.UnsignedByteType;
  mirror.material.side=T.DoubleSide;mirror.rotation.x=-pi/2;mirror.position.y=11.993;scene.add(mirror)}
- progress.value=83;status.textContent='正在准备'+profiles[requestedQuality()==='auto'?recommended:requestedQuality()].name+'画面…';
+ progress.value=94;status.textContent='正在准备'+profiles[requestedQuality()==='auto'?recommended:requestedQuality()].name+'画面…';
 }

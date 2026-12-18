@@ -15,7 +15,7 @@
   "totals": {
     "projects": 48,
     "files": 5085,
-    "bytes": 324798593,
+    "bytes": 324800789,
     "excluded": 4
   },
   "categories": [
@@ -90,9 +90,9 @@
       "repo": "",
       "published": true,
       "sourceFiles": 45,
-      "sourceBytes": 39655629,
+      "sourceBytes": 39657825,
       "publishedFiles": 45,
-      "publishedBytes": 39655629,
+      "publishedBytes": 39657825,
       "excludeReason": "",
       "excludeNote": "",
       "featured": true
