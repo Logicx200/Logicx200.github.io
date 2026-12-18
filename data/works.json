@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-27",
+  "generated": "2026-12-18",
   "repo": {
     "owner": "Logicx200",
     "name": "Logicx200.github.io",
@@ -13,9 +13,9 @@
     }
   },
   "totals": {
-    "projects": 46,
-    "files": 5031,
-    "bytes": 281790443,
+    "projects": 48,
+    "files": 5085,
+    "bytes": 324798593,
     "excluded": 4
   },
   "categories": [
@@ -56,6 +56,47 @@
     }
   ],
   "projects": [
+    {
+      "id": "mingxiang-3d",
+      "dir": "works/mingxiang-3d",
+      "title": "明向校区三维地图",
+      "subtitle": "太原理工大学 · 校园漫游、地形日照与星空模拟",
+      "category": "geo",
+      "tags": [
+        "太原理工大学",
+        "明向校区",
+        "三维地图",
+        "校园漫游",
+        "星空",
+        "日照",
+        "WebGL",
+        "Three.js"
+      ],
+      "summary": "从行思楼漫游至明向湖，在地面或屋顶选一个观测点，按北京时间模拟日月星辰与四季楼影。非官方校园外景模型，附离线构建方式。",
+      "highlights": [
+        "地名检索、楼间漫游、南阶和地下通道",
+        "地面及屋顶自选视点，朝向、眼高与时间可调",
+        "DEM 地平线、行星星历和近万颗恒星"
+      ],
+      "tech": [
+        "Three.js",
+        "WebGL 2",
+        "JavaScript",
+        "Python"
+      ],
+      "cover": "works/mingxiang-3d/cover.webp",
+      "demo": "works/mingxiang-3d/index.html",
+      "entry": "works/mingxiang-3d/README.md",
+      "repo": "",
+      "published": true,
+      "sourceFiles": 45,
+      "sourceBytes": 39655629,
+      "publishedFiles": 45,
+      "publishedBytes": 39655629,
+      "excludeReason": "",
+      "excludeNote": "",
+      "featured": true
+    },
     {
       "id": "rocket-ballistic-toolkit",
       "dir": "works/rocket-ballistic-toolkit",

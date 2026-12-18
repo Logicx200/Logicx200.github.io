@@ -1,0 +1,34 @@
+<section id="pick8" aria-label="点选观测位置" hidden>
+ <div id="obsPin" hidden><span>观测点</span><i></i></div><div id="obsCross">＋</div>
+ <div class="glass pickTools"><strong>选择观测点</strong><span>拖动转向 · 右键平移 · 滚轮缩放</span><button id="pickPlan">俯视全校</button><button id="pickCenter">取画面中心</button><button id="pickCancel">取消</button></div>
+ <div class="glass pickAccept"><div id="pickRead" role="status"></div>
+ <div class="pickRow"><label>眼高 <input type="number" id="pickEye" aria-label="离表面眼高（米）" min="0.5" max="120" step="0.05" value="1.65"> 米</label><input id="pickName" maxlength="16" placeholder="点位名（选填）" aria-label="观测点名称"><label><input type="checkbox" id="pickRemember">记住此点</label><button id="pickDay" disabled>在此看日景</button><button id="pickGo" disabled>在这里观星</button></div></div>
+</section>
+<section id="skyHUD" aria-label="星空模拟" hidden>
+ <div class="skyLeft">
+  <div class="skyKicker"><i></i><span id="scGeo8">MINGXIANG　/　37.749° N</span></div>
+  <div class="skyHeadline"><strong id="scWhere">图书馆上空</strong><span id="tinyTime"></span></div>
+  <span id="scCompass"></span>
+ </div>
+ <div class="skyTools glass"><button id="scShot" title="保存星空画面" aria-label="保存星空画面"><svg viewBox="0 0 24 24"><path d="M3 7H8L10 4H14L16 7H21V20H3ZM16 13A4 4 0 1 1 8 13A4 4 0 1 1 16 13"/></svg></button><button id="scFold" aria-expanded="true" aria-controls="scPanel">星图设置</button><button id="scExit" title="返回原视点（Esc）">回到地图</button></div>
+ <aside class="glass" id="scPanel" aria-label="星图设置">
+  <div class="scHead"><strong>观星时刻</strong><small>北京时间 · UTC+8</small></div>
+  <div class="scRow"><input type="date" aria-label="观星日期" id="scDate" min="2002-01-01" max="2048-12-31"><input type="time" aria-label="观星时间" id="scTime" step="60"></div>
+  <input type="range" aria-label="一天内时间" id="scSlider" min="0" max="1439" step="1">
+  <div class="scRow"><button id="scNow">现在</button><button id="scNoon">14:00</button><button id="scMid">21:00</button><button data-advance="-60">−1 时</button><button data-advance="60">+1 时</button></div>
+  <div class="scRow"><button id="scPlay">推演</button><select id="scSpeed" aria-label="推演速度"><option value="60">1 分钟 / 秒</option><option selected value="600">10 分钟 / 秒</option><option value="1800">30 分钟 / 秒</option></select></div>
+  <div class="scRow"><button id="scSync" title="在三维漫游中查看当前时刻的阳光与阴影">将此时日照应用到地图</button></div>
+  <div class="scStats"><span id="sunRead"></span><span id="moonRead"></span></div>
+  <div class="scHead second"><strong>观测位置</strong><small>山西 · 晋中</small></div>
+  <div class="scRow"><select id="scPos" aria-label="观测位置"><option value="roof">图书馆上空</option><option value="here">原地图视点</option><option value="lake">明向湖畔</option><option value="plaza">南广场</option><option value="track">西操场</option><option value="gate">南校门</option></select><select id="scAim" aria-label="跟踪天体"><option value="">跟踪天体…</option></select></div>
+  <div class="scRow"><button id="scPick">在地图上选点</button><label id="scEyeBox" hidden>眼高 <input id="obsEye" type="number" aria-label="调整观测眼高（米）" min="0.5" max="120" step="0.05"> m</label></div><div id="obsRead" hidden></div>
+  <div class="scRow"><button id="scNorth">找北极星</button><button id="scView">看北侧山脊</button></div>
+  <div class="scCheck"><label><input type="checkbox" id="scLine">星座连线</label><label><input type="checkbox" id="scNames" checked>天体名称</label><label><input type="checkbox" id="scRim" checked>山脊遮挡</label><label><input type="checkbox" id="scWhite" checked>邻校白模</label></div>
+  <div class="scStats"><span>校园灯光</span><span id="scMagnitude"></span><span>暗夜</span></div>
+  <input type="range" aria-label="暗空程度" id="scClarity" min="0" max="100" value="79">
+  <p>按星表和历表推算，天气与光污染为示意。<br>山际线来自所附 DEM，未夸张山高。</p>
+ </aside>
+ <div class="skyNav"><div class="skyUsage">拖动转向　·　滚轮缩放　·　Tab 净景　·　Esc 返回</div>
+  <div class="glass"><button data-azimuth="0">北</button><button data-azimuth="90">东</button><button data-azimuth="180">南</button><button data-azimuth="270">西</button><button data-azimuth="up">天顶</button><i class="split"></i><button data-lens="8" aria-label="缩小视野画面">−</button><button id="scLens" title="重置视场" aria-label="重置视场"></button><button data-lens="-8" aria-label="放大视野画面">＋</button></div>
+ </div>
+</section>
