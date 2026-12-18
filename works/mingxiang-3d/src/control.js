@@ -1,6 +1,5 @@
 // Roof raster and terrain sampled from the final geometry, not from the planning diagram.
 let nav;
-async function prepareNav(){const msg=atob('NAVMAP_BASE64');const f=new Uint8Array(msg.length);for(let i=0;i<msg.length;i++)f[i]=msg.charCodeAt(i);nav=new Uint8Array(await new Response(new Blob([f]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());navHeights=new Uint16Array(nav.buffer,npx,npx);if(nav.byteLength!==3*npx)throw Error('地形数据长度不匹配')}
 const stride=1160,npx=1160*1520;
 const stepTable=STEP_PROFILE_DATA;
 let navHeights,seq=null,category='全部',categoryMap='全部',namedView=true;
@@ -34,6 +33,7 @@ function limitAt(p,followWalls=true){
 }
 function endSteps(){if(!seq)return;$('passTour').classList.remove('play');$('routeLine').textContent='南门长阶　 →　 东西平台　 →　 南广场';seq=null;ctrl.enabled=!walk;$('levelsHUD').hidden=true;$('stair').classList.remove('play');$('stair').lastElementChild.textContent='走南阶';document.body.classList.remove('steps');changed=true}
 function startSteps(){
+ if(!seq&&ask9(['library','nav','ground'],'正在准备南阶',startSteps))return;
  proofEditor.endPick();
  if(seq){endSteps();go(libraryView);return}
  cancel();if(walk)mode(false);$('places').hidden=true;qualityMenuOff();ctrl.enabled=false;seq={start:performance.now(),dur:23400};$('levelsHUD').hidden=false;$('stair').lastElementChild.textContent='退出';$('stair').classList.add('play');document.body.classList.add('steps');
@@ -41,6 +41,7 @@ function startSteps(){
 function qualityMenuOff(){$('levels').hidden=true;$('quality').setAttribute('aria-expanded','false')}
 let nextPass=0,lastExit=-1;
 function startPass(){
+ if(!seq&&ask9(['tunnels','nav','ground'],'正在准备地道',startPass))return;
  if(seq){endSteps();go(firstReview);return}
  proofEditor.endPick();cancel();if(walk)mode(false);$('places').hidden=true;qualityMenuOff();ctrl.enabled=false;
  const chosen=proofEditor.source(id)?.[0]||'';let n=lastExit===id?nextPass:chosen.includes('地下通道东线')?1:chosen.includes('地下通道西线')?0:nextPass;nextPass=1-n;lastExit=byPass[n];
@@ -75,7 +76,7 @@ function travel(step){
  changed=true;
 }
 const labels=[],route=[...new Set([...revisionViews,parkSpot,hallStreet,byTitle('明向大讲堂'),flagSpot,flagAxis,byTitle('科技楼'),byTitle('西门'),byTitle('明向庙'),byTitle('大同坊'),libraryView,1])].filter(i=>i>=0);
-function go(i,now=false,viaTour=false){namedView=true;proofEditor.endPick();endSteps();if(!viaTour)stopTour();if(document.activeElement===$('search'))$('search').blur();if(walk)mode(false);$('places').hidden=true;id=(i+sites.length)%sites.length;const site=sites[id];let p=relative(site[2]),t=relative(site[3]);if(id===plan){t.y=8.4}if(site[5]&&id!==plan&&!viaTour){categoryMap=entryType(site);if(!now)enableTags(categoryMap)}else categoryMap='全部';
+function go(i,now=false,viaTour=false){if(!viaTour&&request9)abortRequest9();namedView=true;proofEditor.endPick();endSteps();if(!viaTour)stopTour();if(document.activeElement===$('search'))$('search').blur();if(walk)mode(false);$('places').hidden=true;id=(i+sites.length)%sites.length;const site=sites[id];let p=relative(site[2]),t=relative(site[3]);if(id===plan){t.y=8.4}if(site[5]&&id!==plan&&!viaTour){categoryMap=entryType(site);if(!now)enableTags(categoryMap)}else categoryMap='全部';
  if(id===1&&cam.aspect<1.36){let v=p.clone().sub(t),r=clamp(1.34/cam.aspect,.97,1.98);v.x*=cam.aspect/1.36;v.z*=Math.sqrt(r);v.y*=Math.pow(r,.69);p.copy(t).add(v)}else if(id===plan){p.y=Math.max(1810,1180/cam.aspect*.64/Math.tan(cam.fov*pi/360))}else if(cam.aspect<1.1&&!revisionViews.includes(id)&&!['大同坊','明向湖','明向庙','西北斜桥','学生活动中心'].includes(site[0])){p.sub(t).multiplyScalar(Math.min(1.62,(1.19/cam.aspect)**.4)).add(t)}
  $('name').textContent=site[0];$('desc').textContent=site[1];$('eyebrow').textContent=String(id+1).padStart(2,'0')+'　/　'+site[4];$('plan').classList.toggle('on',id===plan);$('home').classList.toggle('on',id===1);
  for(const b of $('list').children)b.classList.toggle('on',+b.dataset.site===id);
@@ -85,7 +86,7 @@ function fly(p,t,now){const d=p.distanceTo(cam.position);ctrl.enableDamping=fals
  if(!now){flying={start:performance.now(),time:Math.min(2900,1080+1.36*d),from:cam.position.clone(),target:ctrl.target.clone(),p,t,h:Math.min(240,d*.32)}}else{cam.position.copy(p);ctrl.target.copy(t);ctrl.update()}changed=true}
 function stopTour(){tour=false;icon('tour','tour','游览')}
 function cancel(){endSteps();if(tour)stopTour();flying=null;changed=true}
-function mode(value){walk=value;keys={};ctrl.enabled=!walk;document.body.classList.toggle('fp',walk);$('switchMode').classList.toggle('on',walk);icon('switchMode',walk?'home':'switchMode',walk?'退出':'漫游');
+function mode(value){if(value&&ask9(['nav','ground'],'正在准备漫游',()=>mode(true)))return;walk=value;keys={};ctrl.enabled=!walk;document.body.classList.toggle('fp',walk);$('switchMode').classList.toggle('on',walk);icon('switchMode',walk?'home':'switchMode',walk?'退出':'漫游');
  if(walk){cam.position.y=Math.max(cam.position.y,limitAt(cam.position));let dir=cam.getWorldDirection(new V());yaw=Math.atan2(dir.x,-dir.z);pitch=clamp(Math.asin(dir.y),-.77,.77);stage.style.cursor='grab';toast('拖动转头　WASD 移动　Q / E 升降　Esc 退出',4000)}
  else {let dir=cam.getWorldDirection(new V());let dist=clamp(cam.position.y/Math.max(.15,-dir.y),8,1300);ctrl.target.copy(cam.position).addScaledVector(dir,dist);ctrl.target.y=clamp(ctrl.target.y,0,Math.max(0,cam.position.y-1.25));ctrl.update();stage.style.cursor=''}
  $('tips').textContent=walk?'拖动转头　·　WASD 移动　·　Q / E 升降　·　Shift 加速　·　Esc 退出':'左键旋转　·　右键平移　·　滚轮缩放　·　双击前往';changed=true}
@@ -144,7 +145,8 @@ function ui(){
  for(let type of ['pointerup','pointercancel'])stage.addEventListener(type,()=>down=null);
  stage.addEventListener('wheel',e=>{if(viewSky)return;cancel();if(walk){travel(cam.getWorldDirection(new V()).multiplyScalar(-Math.sign(e.deltaY)*Math.max(1.5,cam.position.y*.08)));e.preventDefault()}},{passive:false});
  for(let b of document.querySelectorAll('[data-key]')){b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);keys[b.dataset.key]=1};b.onpointercancel=b.onpointerup=()=>{delete keys[b.dataset.key]}}
- window.addEventListener('keydown',e=>{if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+ window.addEventListener('keydown',e=>{if(!$('quick9').hidden||e.isComposing||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Escape'&&request9){abortRequest9();return}
  if(picking8){if(e.code==='Escape')finishPick8(false);else if(e.code==='Enter'&&!e.target.matches('button,input')){e.preventDefault();if(picking8.point)finishPick8(true);else obsChoose8(innerWidth*.5,innerHeight*.5)}return}
  if(viewSky){
   if(e.code==='Escape'||(e.code==='KeyK'&&!e.repeat)){if($('interact').hidden)hideUi();skyToggle(false);return}
@@ -209,5 +211,18 @@ function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;
  }
  measureMotion(now,moved);
  requestAnimationFrame(frame)}
-async function boot(){init();resize();await Promise.all([load(),prepareNav(),planet.load()]);ui();chooseQuality(requestedQuality(),false);lighting();mode(false);go(firstReview,true);frame(performance.now());progress.value=100;status.textContent='校园已就绪';requestAnimationFrame(()=>{ $('boot').style.opacity='0';setTimeout(()=>$('boot').remove(),580)})}
-boot().catch(error);
+window.MX9.launch=async function boot(firstLayer){
+ init();resize();land=new T.Group();land.name='明向校区 · 分层场景';scene.add(land);
+ await mount9('shell',firstLayer);ready9.add('shell');
+ // Make the low-cost shell visible before compiling shadows or decoding more assets.
+ ui();chooseQuality('lite',false);lighting();mode(false);
+ const selected=window.quick9.selected;
+ go(selected>=0&&sites[selected]?selected:firstReview,true);cam.updateMatrixWorld(true);renderView(false);
+ let running=false;
+ return function enter(selected){
+  $('quick9').hidden=true;document.getElementById('site9').inert=false;resize();
+  stage.focus({preventScroll:true});if(selected>=0&&sites[selected])go(selected,true);
+  if(!running){running=true;frame(performance.now());begin9();setTimeout(()=>{if(preference==='lite'&&!manual9)chooseQuality(requestedQuality(),false)},1400)}
+  else changed=true;
+ };
+};

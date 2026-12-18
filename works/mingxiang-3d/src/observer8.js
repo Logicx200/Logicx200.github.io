@@ -11,6 +11,8 @@ function obsHit8(root,camera,screen,x,y){
  };
  visit(root);
  const hit=r.intersectObjects(targets,false)[0];if(!hit)return null;
+ const zone=hit.object.userData.zone9;
+ if(hit.object.userData.shell9&&config9[zone]&&!ready9.has(zone))return {upgrade:zone};
  const normal=hit.face.normal.clone().transformDirection(hit.object.matrixWorld);
  const p=hit.point,xx=p.x/.944+810,zz=p.z/.944+1000;
  if(xx<201||xx>1357||zz<201||zz>1717||p.y< -1||p.y>120)return null;
@@ -47,7 +49,11 @@ function obsPaint8(){
 }
 function obsChoose8(x,y){
  if(!picking8)return;
+ const hold=cam.position.clone(),aim=cam.quaternion.clone(),session=picking8;
+ const retry=()=>{if(picking8!==session)return;
+  if(hold.distanceTo(cam.position)>.35||aim.angleTo(cam.quaternion)>.004){$('pickRead').textContent='视角已移动，请重新点选。';return}obsChoose8(x,y)};
  const h=obsHit8(land,cam,stage.getBoundingClientRect(),x,y);
+ if(ask9(['ground','nav',...(h?.upgrade?[h.upgrade]:[])],'正在准备精确选点',retry))return;
  if(!h||h.wall){$('pickRead').textContent=h?.wall?'这是侧墙，请点屋顶或地面。':'请在校园范围内点选模型表面。';picking8.point=null;$('pickDay').disabled=$('pickGo').disabled=true;obsPaint8();return}
  picking8.point=h;$('pickDay').disabled=$('pickGo').disabled=false;
  $('pickRead').textContent=pointText8(h)+' · 模型标高 '+h.h.toFixed(2)+' m';obsPaint8();changed=true;
@@ -67,6 +73,8 @@ function planPick8(){if(!picking8)return;ctrl.enableDamping=false;ctrl.update();
  const height=Math.min(4050,Math.max(2160,1460/cam.aspect));cam.position.copy(loc(790,996,height));ctrl.target.copy(loc(790,990,9));ctrl.update();changed=true;}
 function finishPick8(apply,dayOnly=false){
  const data=picking8;if(!data||apply&&!data.point)return;
+ if(!apply)abortRequest9();
+ if(apply&&ask9(['sky','nav'],'正在准备观测数据',()=>{if(picking8===data)finishPick8(apply,dayOnly)}))return;
  let pin=null,saveFail=false;
  if(apply){
   pin={...data.point,eye:syncEye8($('pickEye')),name:$('pickName').value.trim().slice(0,16)};if(!validPoint8(pin))return;

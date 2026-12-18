@@ -1,24 +1,23 @@
 import * as T from './package/build/three.module.js';
 import {OrbitControls} from './package/examples/jsm/controls/OrbitControls.js';
-import {GLTFLoader} from './package/examples/jsm/loaders/GLTFLoader.js';
+
 import {Reflector} from './package/examples/jsm/objects/Reflector.js';
 import {NightSky,site,atlas,deg,rad,north,alt,bearing,bodyNames} from './planetarium.js';
-import parts from './scene.json';
+
 const gradeControl=GRADING_DATA_HERE;
-const $=id=>document.getElementById(id),stage=$('stage'),status=$('status'),progress=$('progress'),V=T.Vector3,clamp=T.MathUtils.clamp,pi=Math.PI;
+const $=id=>document.getElementById(id),stage=$('stage'),V=T.Vector3,clamp=T.MathUtils.clamp,pi=Math.PI;
 const loc=(x,z,h=0)=>new V((x-810)*.944,h,(z-1000)*.944);
 const icons={menu:'M4 5H20 M4 12H20 M4 19H20',day:'M12 2V4M12 20V22M2 12H4M20 12H22M5 5L6.5 6.5M17.5 17.5L19 19M5 19L6.5 17.5M17.5 6.5L19 5 M17 12a5 5 0 1 1 -10 0a5 5 0 1 1 10 0',dusk:'M2 17H22M5 21H19M6 14a6 6 0 0 1 12 0M12 2V5M3 7L5 9M21 7L19 9',label:'M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 0 1 14 0M14.5 10a2.5 2.5 0 1 0-5 0a2.5 2.5 0 1 0 5 0',quality:'M2 7L12 2L22 7L12 12ZM2 12L12 17L22 12 M2 17L12 22L22 17',shot:'M3 7H7L9 4H15L17 7H21V20H3Z M16 13a4 4 0 1 1-8 0a4 4 0 1 1 8 0',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',help:'M22 12a10 10 0 1 1-20 0a10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3c-1 .6-1 1-1 2 M12 17L12.01 17',prev:'M15 5L8 12L15 19',next:'M9 5L16 12L9 19',home:'M3 10L12 3L21 10M5 9V21H19V9M10 21V14H14V21',plan:'M3 5L9 3L15 5L21 3V19L15 21L9 19L3 21ZM9 3V19M15 5V21',tour:'M7 4L20 12L7 20Z',pause:'M8 4V20M16 4V20',switchMode:'M15 4a1.6 1.6 0 1 1-3.2 0a1.6 1.6 0 1 1 3.2 0M6 12L8 8L12 7L16 11H20M12 7L10 14L15 16L16 21M10 14L8 18L4 21',hide:'M3 4L21 20M4 9L2 12Q6 19 13 19M8 6Q16 3 22 12L19 16M10 11Q9 15 14 14',north:'M12 2L20 21L12 16L4 21Z M12 2V16',zoomMap:'M10 3H3V10M3 3L10 10M14 21H21V14M21 21L14 14'};
 function icon(id,s=id,txt){const el=$(id);el.innerHTML='<svg viewBox="0 0 24 24"><path d="'+icons[s]+'"/></svg>'+(txt!==undefined?'<b>'+txt+'</b>':el.innerHTML)}
 for (let i in icons) if($(i))icon(i);
 let noteTimer;function toast(t,timeout=3000){$('notice').textContent=t;$('notice').hidden=false;clearTimeout(noteTimer);noteTimer=setTimeout(()=>$('notice').hidden=true,timeout)}
-function error(e){status.textContent='载入失败：'+e.message+'。请检查网络，使用新版 Edge 或 Chrome 并开启硬件加速，然后刷新重试。';console.error(e)}
 const sites=[...EXTRA_SITES_ARRAY];
 const plan=sites.length-1;
 const byTitle=n=>sites.findIndex(p=>p[0]===n);
 const libraryView=byTitle('图书馆'),parkSpot=byTitle('北侧小公园'),hallStreet=byTitle('大讲堂北侧沥青路'),flagSpot=byTitle('南广场国旗台'),flagAxis=byTitle('国旗台与图书馆');
 const revisedNames=['北望山际','大学城远眺','双田径场','西操场转角台阶','东操场','明向庙','明向庙西侧铺装','馆西步道','南广场南沿','航空航天学院','软件学院','行逸楼','行思楼 A座','经济管理学院','博睿楼'];
 const revisionViews=revisedNames.map(byTitle).filter(i=>i>=0);
-const firstReview=byTitle('行思楼 A座');
+const firstReview=byTitle('北望山际');
 let id=0,dusk=false,walk=false,tour=false,flying=null,changed=true,yaw=0,pitch=0,down=null,keys={},nextTime=0,tourNum=0;
 const scene=new T.Scene(),cam=new T.PerspectiveCamera(45,1,.25,7500),ctrl=new OrbitControls(cam,stage);
 ctrl.minDistance=3;ctrl.maxDistance=4400;ctrl.maxPolarAngle=pi*.558;ctrl.minPolarAngle=.00035;ctrl.screenSpacePanning=false;ctrl.enableDamping=true;ctrl.dampingFactor=.105;ctrl.zoomSpeed=1.1;ctrl.rotateSpeed=.69;ctrl.addEventListener('change',()=>changed=true);
@@ -50,8 +49,9 @@ function detectRenderer(gl){
  return {raw:raw||'浏览器未公开',software,assessment,initial:software||small?'lite':strong?'fine':'balanced'};
 }
 function chooseQuality(choice,notify=true){
- preference=choice;adaptive=false;
+ if(notify)manual9=true;preference=choice;adaptive=false;
  applyQuality(choice==='auto'?recommended:choice);
+ if(downloading9&&choice==='fine'&&maxHD9()){paused9=false;more9(['hd'])}
  if(notify)toast((choice==='auto'?'自动 · ':'')+profiles[tier].name+'画质');
 }
 function applyQuality(next){
@@ -269,6 +269,7 @@ function litWindows(m){
  };m.customProgramCacheKey=()=> 'MX-evening-7';
 }
 function renderView(moving){
+ if(!moving)maybeHD9();
  resolution(moving);lod(moving);
  scene.fog.density=viewSky?.000225:.00014+.00022*Math.exp(-cam.position.y/300);
  cam.near=clamp((cam.position.y-levelAt(cam.position))*.033,.19,32);cam.updateProjectionMatrix();cam.updateMatrixWorld();
@@ -276,27 +277,10 @@ function renderView(moving){
  trackShadows8(moving);
  ren.info.reset();ren.render(scene,cam);diagnostics();
 }
-async function load(){
- if(!window.DecompressionStream)throw Error('浏览器不支持离线解压');const zipped=await modelPayload();progress.value=74;
- const buf=await new Response(new Blob([zipped]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
- const src=new DataView(buf),size=src.getUint32(12,true);let doc=JSON.parse(new TextDecoder().decode(new Uint8Array(buf,20,size)));
- // Convert standard repeated GLB nodes to fast local GPU instancing for the web view.
- const roots=doc.scenes[0].nodes,idx=roots.pop(),tr=doc.nodes[idx],batch=new Map();
- for(let j of tr.children){let n=doc.nodes[j],a=batch.get(n.mesh)||[];a.push(new T.Matrix4().compose(new V(...n.translation),new T.Quaternion(...n.rotation),new V(...n.scale)));batch.set(n.mesh,a)}
- doc.nodes.length=idx;for(let [mesh,a] of batch){roots.push(doc.nodes.length);doc.nodes.push({name:'proto'+mesh,mesh,extras:{treeId:mesh,species:Number(doc.meshes[mesh].name?.slice(4))}})}
- let json=new TextEncoder().encode(JSON.stringify(doc));if(json.length>size)throw Error('树木批处理失败');let dst=new Uint8Array(buf,20,size);dst.fill(32);dst.set(json);
- progress.value=84;status.textContent='正在载入建筑、绿化与铺地…';const gltf=await new GLTFLoader().parseAsync(buf,'');land=gltf.scene;
- makeGroves(batch);
- scene.add(land);land.updateMatrixWorld(true);const cache=new Map();land.traverse(o=>{if(!o.isMesh)return;let m=o.material;if(planet.attach(o,m))return;if(!cache.has(m)){
-   const mat=new T.MeshLambertMaterial({map:m.map,color:m.color,vertexColors:true,side:T.DoubleSide,name:m.name});if(mat.map){mat.map.minFilter=T.LinearMipmapLinearFilter;mat.map.magFilter=T.LinearFilter;mat.map.generateMipmaps=true;textures.add(mat.map)}
-   if(m.name.startsWith('字牌')||m.name==='塑胶跑道与球场'){mat.polygonOffset=true;mat.polygonOffsetFactor=-1;mat.polygonOffsetUnits=-2}
-   if(m.name==='景观铺地')fieldSurface(mat);else if(m.name==='DistrictGround')planet.apron(mat);else if(['学院','砂岩','幕墙','公寓','北区','高窗','学舍','红砖','周转','实验'].includes(m.name))litWindows(mat);mat.shadowSide=T.DoubleSide;cache.set(m,mat)}o.material=cache.get(m);o.receiveShadow=true;o.castShadow=!o.userData.outer7&&m.name!=='景观铺地'&&m.name!=='water'&&!m.name.startsWith('字牌')&&m.name!=='塑胶跑道与球场';
- if(!o.isInstancedMesh)distantGeometry(o);
- if(m.name==='water'){o.geometry.computeBoundingBox();if(o.geometry.boundingBox.getSize(new V()).x<280)waterNear=o;}
- });
+function reflect9(){
  if(waterNear){const g=waterNear.geometry.clone();g.applyMatrix4(waterNear.matrixWorld);g.translate(0,-11.972,0);g.rotateX(pi/2);const s=Reflector.ReflectorShader;
  const shader={...s,fragmentShader:s.fragmentShader.replace('vec4 base = texture2DProj( tDiffuse, vUv );','vec4 uv=vUv;vec2 p=uv.xy/uv.w;uv.y+=uv.w*.0014*sin(1751.*p.y+3.*sin(43.*p.x));vec4 base=texture2DProj(tDiffuse,uv);').replace('blendOverlay( base.rgb, color )','mix(vec3(.041,.197,.213),base.rgb*vec3(.79,.91,.96),.58)')};
  mirror=new Reflector(g,{textureWidth:960,textureHeight:576,clipBias:.001,multisample:0,shader});if(!ren.extensions.has('EXT_color_buffer_float')&&!ren.extensions.has('EXT_color_buffer_half_float'))mirror.getRenderTarget().texture.type=T.UnsignedByteType;
  mirror.material.side=T.DoubleSide;mirror.rotation.x=-pi/2;mirror.position.y=11.993;scene.add(mirror)}
- progress.value=94;status.textContent='正在准备'+profiles[requestedQuality()==='auto'?recommended:requestedQuality()].name+'画面…';
+ shadowReq=changed=true;
 }

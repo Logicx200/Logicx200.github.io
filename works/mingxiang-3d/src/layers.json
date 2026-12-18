@@ -1,0 +1,384 @@
+{
+ "nav": {
+  "title": "漫游导航",
+  "parts": [
+   [
+    "fast/nav-0-c2f8241658b765.bin",
+    322613,
+    "c2f8241658b7655701ef5263d7edf704873875e91436b7b044655ca0ff6b00d4"
+   ]
+  ],
+  "size": 322613,
+  "center": null
+ },
+ "sky": {
+  "title": "星空与星历",
+  "parts": [
+   [
+    "assets/sky.bin",
+    1646234,
+    "136cb3c0aab6ddd3897eb8ce07b1425683c67af25fe64ad092ba8eb4c7736f25"
+   ]
+  ],
+  "size": 1646234,
+  "center": null
+ },
+ "shell": {
+  "title": "校园基本模型",
+  "parts": [
+   [
+    "fast/shell-0-2fc941f2162943.bin",
+    308903,
+    "2fc941f21629437c175202d3b7a6eded740102ac8d351d88e6650aeac7a994a6"
+   ]
+  ],
+  "size": 308903,
+  "center": null
+ },
+ "library": {
+  "title": "图书馆",
+  "parts": [
+   [
+    "fast/library-0-7287f9d9c80c0e.bin",
+    108891,
+    "7287f9d9c80c0e30bcf994cf84715c9ce6e1dc9823675675b6966b38c5d50d38"
+   ]
+  ],
+  "size": 108891,
+  "center": [
+   810,
+   1014
+  ]
+ },
+ "gate": {
+  "title": "南门与行政区",
+  "parts": [
+   [
+    "fast/gate-0-a09151871e1276.bin",
+    121398,
+    "a09151871e127645d0d739d2096425a70a64afccf3f1147f657724b4c95a3d8b"
+   ]
+  ],
+  "size": 121398,
+  "center": [
+   810,
+   1490
+  ]
+ },
+ "rivers": {
+  "title": "河岸与桥梁",
+  "parts": [
+   [
+    "fast/rivers-0-8beb7105aa2111.bin",
+    42441,
+    "8beb7105aa211126c4f6c103bf1e6005344c9e5d139266376fecc24922a88202"
+   ]
+  ],
+  "size": 42441,
+  "center": [
+   566,
+   725
+  ]
+ },
+ "square": {
+  "title": "南广场与钟楼",
+  "parts": [
+   [
+    "fast/square-0-5dd4c3c05666ea.bin",
+    60922,
+    "5dd4c3c05666eaf96d9ff3986e5067bcddf6f13d3384db07300ee499c97c7714"
+   ]
+  ],
+  "size": 60922,
+  "center": [
+   891,
+   1202
+  ]
+ },
+ "hall": {
+  "title": "大讲堂",
+  "parts": [
+   [
+    "fast/hall-0-c0dce463e64bb9.bin",
+    223310,
+    "c0dce463e64bb9c043d92d60b4b1227f971c62c3762c67690fff8b0b5d9ab4d4"
+   ]
+  ],
+  "size": 223310,
+  "center": [
+   810,
+   820
+  ]
+ },
+ "lake": {
+  "title": "明向湖畔",
+  "parts": [
+   [
+    "fast/lake-0-02a5075c6cae79.bin",
+    244006,
+    "02a5075c6cae79fe0eeaa7b94f221bc975005f428cd91115f6e00d5bd4d28be1"
+   ]
+  ],
+  "size": 244006,
+  "center": [
+   810,
+   883
+  ]
+ },
+ "east": {
+  "title": "东区",
+  "parts": [
+   [
+    "fast/east-0-2da3531d2525de.bin",
+    289812,
+    "2da3531d2525de65b4b5eccd9673ad0d3e203288697ad94e4054d283af8bc290"
+   ]
+  ],
+  "size": 289812,
+  "center": [
+   1153,
+   1077
+  ]
+ },
+ "study": {
+  "title": "行思楼与西教学区",
+  "parts": [
+   [
+    "fast/study-0-304ddae2077ac1.bin",
+    127024,
+    "304ddae2077ac1e49c282ad1539b2a9c9314dcc82b233fe0d29f6a33c3b4c8cb"
+   ]
+  ],
+  "size": 127024,
+  "center": [
+   626,
+   1061
+  ]
+ },
+ "campusN": {
+  "title": "北区院落",
+  "parts": [
+   [
+    "fast/campusN-0-ff79125debcf54.bin",
+    235116,
+    "ff79125debcf542e6f6ff54e45e99593ec7acf555c636a1cf97733ed7e10f6bc"
+   ]
+  ],
+  "size": 235116,
+  "center": [
+   787,
+   675
+  ]
+ },
+ "north": {
+  "title": "新北区",
+  "parts": [
+   [
+    "fast/north-0-0b79584b7da511.bin",
+    71925,
+    "0b79584b7da511a156e68a1d94431c0b79530e7eeff70e251e50d5e5cecf048d"
+   ]
+  ],
+  "size": 71925,
+  "center": [
+   893,
+   340
+  ]
+ },
+ "west": {
+  "title": "西区",
+  "parts": [
+   [
+    "fast/west-0-814a563487f6c0.bin",
+    111557,
+    "814a563487f6c04e4ff7e6e33d4471fb99ad6bd2e5936fffb4e22b0442da38b6"
+   ]
+  ],
+  "size": 111557,
+  "center": [
+   411,
+   975
+  ]
+ },
+ "arena": {
+  "title": "体育中心与西门",
+  "parts": [
+   [
+    "fast/arena-0-1be4166b37d912.bin",
+    109470,
+    "1be4166b37d912ad18339fd3ec66dc50d6fc7097c19cd2b46f6aea6b65ae2a48"
+   ]
+  ],
+  "size": 109470,
+  "center": [
+   339,
+   1301
+  ]
+ },
+ "fields": {
+  "title": "双田径场",
+  "parts": [
+   [
+    "fast/fields-0-23084a8889d9f7.bin",
+    50939,
+    "23084a8889d9f7c3279d1fd6f104a0575d7d7bd9d5c3d66d34d8a616310290b3"
+   ]
+  ],
+  "size": 50939,
+  "center": [
+   1145,
+   771
+  ]
+ },
+ "temple": {
+  "title": "明向庙与古树",
+  "parts": [
+   [
+    "fast/temple-0-3cf2193150dc59.bin",
+    83223,
+    "3cf2193150dc59a13e885842469d5f1ec929ae4b9573c96c613581f2118b6247"
+   ]
+  ],
+  "size": 83223,
+  "center": [
+   964,
+   767
+  ]
+ },
+ "street": {
+  "title": "道路与小品",
+  "parts": [
+   [
+    "fast/street-0-a1bb82060335ff.bin",
+    47866,
+    "a1bb82060335ffd6569899f3d102e31fdf94664fe527dac68f63f2a3f0b1813b"
+   ]
+  ],
+  "size": 47866,
+  "center": null
+ },
+ "ground": {
+  "title": "地形网格",
+  "parts": [
+   [
+    "fast/ground-0-9346331549fd57.bin",
+    786432,
+    "9346331549fd57c925b3a273bd0d77a1ec347c8742a7e9c2f408b063b38d7e31"
+   ],
+   [
+    "fast/ground-1-a16fe0739030af.bin",
+    786432,
+    "a16fe0739030af82686633f3a46c8e1d936d977c5d6e27d30d5a88169a0b8ae3"
+   ],
+   [
+    "fast/ground-2-78f35028336bf0.bin",
+    262536,
+    "78f35028336bf03b35702d68382ccb8ef18fb384b5292eb9e0328d83b7be8448"
+   ]
+  ],
+  "size": 1835400,
+  "center": null
+ },
+ "tunnels": {
+  "title": "地下通道",
+  "parts": [
+   [
+    "fast/tunnels-0-96ad3c4cee26aa.bin",
+    45764,
+    "96ad3c4cee26aaf6cc6ac25542dfa0866cdc56de80990b18fd1c94e6140c8855"
+   ]
+  ],
+  "size": 45764,
+  "center": [
+   1030,
+   503
+  ]
+ },
+ "rim": {
+  "title": "远山轮廓",
+  "parts": [
+   [
+    "fast/rim-0-ff3f28a01f6318.bin",
+    786432,
+    "ff3f28a01f6318112c5466213882b8d60f64d97b2b965fce0684bc3bbb252aab"
+   ],
+   [
+    "fast/rim-1-9f20cab895b3cf.bin",
+    159643,
+    "9f20cab895b3cf3345a56bd470ccc014664e367faf69f3118b58e98a37c42769"
+   ]
+  ],
+  "size": 946075,
+  "center": null
+ },
+ "town": {
+  "title": "周边高校",
+  "parts": [
+   [
+    "fast/town-0-77573276673306.bin",
+    19282,
+    "775732766733062c9cd30719ae15cb68207f681eec37e3b1aad9c6d043f8a444"
+   ]
+  ],
+  "size": 19282,
+  "center": null
+ },
+ "trees": {
+  "title": "校园绿化",
+  "parts": [
+   [
+    "fast/trees-0-a3c164bd34cd8a.bin",
+    134754,
+    "a3c164bd34cd8a35584e157995b18d3ba9e5ff08a0adf674f87393ab30ce0cc5"
+   ]
+  ],
+  "size": 134754,
+  "center": null
+ },
+ "facade": {
+  "title": "外墙与楼牌",
+  "parts": [
+   [
+    "fast/facade-0-0b68ec36afc353.bin",
+    172023,
+    "0b68ec36afc3531e13bb49ee23ccc5956218152384d830dc4f63fb1000197842"
+   ]
+  ],
+  "size": 172023,
+  "center": null
+ },
+ "paving": {
+  "title": "清晰铺地",
+  "parts": [
+   [
+    "fast/paving-0-53b64304668aab.bin",
+    722738,
+    "53b64304668aabbf1ea6b50ea671c14df835c4e224c1f1b956235fc0a9715334"
+   ]
+  ],
+  "size": 722738,
+  "center": null
+ },
+ "hd": {
+  "title": "8K 地面",
+  "parts": [
+   [
+    "fast/hd-0-6c51da024c6f62.bin",
+    786432,
+    "6c51da024c6f62d0a581f7d5a24cfdcc24e9a6ab2c415fc86930bba07fde05b9"
+   ],
+   [
+    "fast/hd-1-dbb9e1bd3793da.bin",
+    786432,
+    "dbb9e1bd3793da265501185fa3089c559f7e3c9925b4ce6f76603dbf411ee342"
+   ],
+   [
+    "fast/hd-2-dba40b590ac6ad.bin",
+    536621,
+    "dba40b590ac6ada73f46245840bb751cda0fbafb442ad54e2386504379581ab2"
+   ]
+  ],
+  "size": 2109485,
+  "center": null
+ }
+}

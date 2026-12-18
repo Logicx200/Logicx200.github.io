@@ -21,7 +21,7 @@ function configureShadows8(){
   float range8=0.;
   if(detail8){
    vec2 s8=(pivot+.5)/size8;
-   float b8=unpackRGBAToDepth(texture2D(depth8,s8));
+   float b8=unpackRGBAToDepth(textureLod(depth8,s8,0.));
    range8=clamp(2200.*(c.z-b8),0.,50.);
   }
   float sigma8=detail8?(.60+range8*.008):.65;
@@ -29,7 +29,7 @@ function configureShadows8(){
    vec2 off8=vec2(float(i8),float(j8));vec2 rel8=off8-delta;
    vec2 uv8=(pivot+off8+.5)/size8;float wc8=exp(-.5*dot(rel8,rel8)/(sigma8*sigma8));
    float depthAt8=c.z+bias8+dot(slope8,rel8/size8);
-   sum8+=wc8*texture2DCompare(depth8,uv8,depthAt8);w8+=wc8;
+   sum8+=wc8*step(depthAt8,unpackRGBAToDepth(textureLod(depth8,uv8,0.)));w8+=wc8;
   }
   return mix(1.,sum8/max(w8,.00001),sh.shadowIntensity);
  }

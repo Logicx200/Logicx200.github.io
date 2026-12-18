@@ -14,8 +14,8 @@
   },
   "totals": {
     "projects": 48,
-    "files": 5085,
-    "bytes": 324800789,
+    "files": 5122,
+    "bytes": 329806345,
     "excluded": 4
   },
   "categories": [
@@ -60,7 +60,7 @@
       "id": "mingxiang-3d",
       "dir": "works/mingxiang-3d",
       "title": "明向校区三维地图",
-      "subtitle": "太原理工大学 · 校园漫游、地形日照与星空模拟",
+      "subtitle": "太原理工大学 · 校园导览、三维漫游与星空模拟",
       "category": "geo",
       "tags": [
         "太原理工大学",
@@ -72,9 +72,9 @@
         "WebGL",
         "Three.js"
       ],
-      "summary": "从行思楼漫游至明向湖，在地面或屋顶选一个观测点，按北京时间模拟日月星辰与四季楼影。非官方校园外景模型，附离线构建方式。",
+      "summary": "先搜楼号、看平面导览，再从选中的地点进入三维校园。漫游明向湖，登上屋顶，按北京时间看星空与四季楼影。V9.0 分区加载，非官方外景模型。",
       "highlights": [
-        "地名检索、楼间漫游、南阶和地下通道",
+        "轻量导览、分区加载与断线重试，支持校园漫游",
         "地面及屋顶自选视点，朝向、眼高与时间可调",
         "DEM 地平线、行星星历和近万颗恒星"
       ],
@@ -89,10 +89,10 @@
       "entry": "works/mingxiang-3d/README.md",
       "repo": "",
       "published": true,
-      "sourceFiles": 45,
-      "sourceBytes": 39657825,
-      "publishedFiles": 45,
-      "publishedBytes": 39657825,
+      "sourceFiles": 82,
+      "sourceBytes": 44663381,
+      "publishedFiles": 82,
+      "publishedBytes": 44663381,
       "excludeReason": "",
       "excludeNote": "",
       "featured": true

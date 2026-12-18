@@ -43,6 +43,8 @@ function skyFrom(name){
 }
 function skyToggle(value){
  if(value===viewSky)return;
+ if(value&&ask9(['sky','nav'],'正在准备星空',()=>skyToggle(true)))return;
+ if(!value&&request9)abortRequest9();
  if(value){
   if(proofEditor.open()){toast('请先关闭地名校对面板。');return}
   if(!$('dialog').hidden)return;
@@ -83,10 +85,10 @@ function skyUI(){
  $('scRim').onchange=e=>{planet.showRidge=e.target.checked;changed=true};$('scWhite').onchange=e=>{planet.showCampus=e.target.checked;changed=true};
  $('scLine').onchange=$('scNames').onchange=$('scClarity').oninput=()=>skyTime(skyClock,skyPlaying);
  for(const [j,n] of bodyNames.entries())$('scAim').add(new Option(n,String(j)));
- for(const [i,hip,n] of atlas.names)if(hip===11767||planet.cat.attr[i*2]<1.65)$('scAim').add(new Option(n,'s'+i));
+
  $('scAim').onchange=e=>{if(e.target.value)aimAt(e.target.value);else freeSky()};
  $('scNorth').onclick=()=>{const key='s'+atlas.names.find(([i,h])=>h===11767)[0];$('scAim').value=key;aimAt(key);skyFov=60;changed=true};
- $('scView').onclick=()=>{freeSky();skyFrom('roof');skyYaw=-north;skyPit=.15*deg;skyFov=19;changed=true};
+ $('scView').onclick=()=>{if(ask9(['rim'],'正在准备山脊',()=>$('scView').click()))return;freeSky();skyFrom('roof');skyYaw=-north;skyPit=.15*deg;skyFov=19;changed=true};
  $('scSync').onclick=applyTime8;
  $('scShot').onclick=()=>$('shot').click();
  const fingers=new Map();let pinch=0;

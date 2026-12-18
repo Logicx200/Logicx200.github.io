@@ -1,4 +1,4 @@
-// V8.1 · Label corrections live separately from the immutable model and tour data.
+// V9 · Label corrections live separately from the immutable model and tour data.
 // Keep the data boundary DOM-free: ref/editor-test.mjs exercises this exact code.
 function placeBook(source){
  const format='tyut-mingxiang-place-edits',version=1,maxBytes=256*1024,maxAdded=160;
@@ -15,7 +15,7 @@ function placeBook(source){
   return [x,z,height].every(Number.isFinite)&&x>=201&&x<=1357&&z>=201&&z<=1717&&height>=-60&&height<=120;
  }
  function validate(doc){
-  check(doc?.format===format&&doc.version===version,'不是明向校区 V8 支持的地名修改文件。');
+  check(doc?.format===format&&doc.version===version,'不是明向校区 V9 支持的地名修改文件。');
   check(Array.isArray(doc.changes)&&Array.isArray(doc.added),'文件缺少 changes 或 added 列表。');
   check(doc.changes.length<=base.length&&doc.added.length<=maxAdded,'地点过多，最多可新建 '+maxAdded+' 处。');
   const out=empty(),seen=new Set();
@@ -70,6 +70,8 @@ function proofHit(root,camera,rect,clientX,clientY,ground){
  }
  collect(root);
  const hit=ray.intersectObjects(objects,false)[0];if(!hit)return null;
+ const zone=hit.object.userData.zone9;
+ if(hit.object.userData.shell9&&config9[zone]&&!ready9.has(zone))return {upgrade:zone};
  const round=n=>Math.round(n*1000)/1000;
  const x=round(hit.point.x/.944+810),z=round(hit.point.z/.944+1000);
  // site[5] is in grid units with a height relative to the sampled terrain.
@@ -144,6 +146,7 @@ const proofEditor=(()=>{
   return true;
  }
  function startPick(action){
+  if(ask9(['ground','nav'],'正在准备精确标注',()=>{if(open())startPick(action)}))return;
   if(action==='add'&&!canLeave())return;
   cancel();keys={};picking=action;pointer=null;$('places').hidden=true;$('proofPick').hidden=false;
   $('proofPickTitle').textContent=action==='add'?'新建 · 点击场景确定位置':'移位 · 点击场景选择新位置';
@@ -160,6 +163,7 @@ const proofEditor=(()=>{
    if(!picking||moved(e)||seq||!open()||$('interact').hidden)return;
    pointer=null;blockUntil=performance.now()+700;
    const hit=proofHit(land,cam,stage.getBoundingClientRect(),e.clientX,e.clientY,levelAt);
+   if(hit?.upgrade){ask9([hit.upgrade],'正在精细化标注区域',()=>{if(picking&&open())toast('已换为精细模型，请再次点击标注位置。')});return}
    if(!hit||!book.validPoint(hit)){toast('没有选中校内表面，请点近处的楼顶、墙面或地面。');return}
    const create=picking==='add';endPick();
    if(create){select(id,hit);$('proofName').focus({preventScroll:true})}
@@ -202,7 +206,7 @@ const proofEditor=(()=>{
    const blob=new Blob([JSON.stringify(doc,null,2)+'\n'],{type:'application/json;charset=utf-8'});
    if(blob.size>book.maxBytes){toast('修改文件超过 256 KB，请缩短部分备注再导出。');return}
    const a=document.createElement('a');a.href=URL.createObjectURL(blob);
-   a.download='明向校区-V8.1-地名修改-'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'.json';
+   a.download='明向校区-V9-地名修改-'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'.json';
    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
    toast('请将下载的 JSON 文件发回给我即可。',4000);
   }catch{toast('下载不可用，请用新版 Edge 或 Chrome 打开。')}

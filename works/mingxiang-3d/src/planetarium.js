@@ -104,6 +104,7 @@ export class NightSky{
   this.scene=scene;this.cam=cam;this.ridges=[];this.neighbors=[];this.showCampus=true;this.showRidge=true;
   this.u={relief:U(null),gridAz:U(north),solar:U(solar),luna:U(new V(0,-1,0)),sunRadius:U(.00465),moonRadius:U(.00455),moonShow:U(0),light:U(1),twilight:U(0),darkness:U(0),clarity:U(.63),lunarLight:U(0),astro:U(0),clouds:U(true),milky:U(null),localFrame:U(new T.Matrix3()),inverseSky:U(new T.Matrix3()),epoch:U(0),px:U(1),zoomScale:U(1),limMag:U(5.6),darkFactor:U(0)};
   const sky=this.sky=new T.Mesh(new T.SphereGeometry(1,48,28),new T.ShaderMaterial({uniforms:this.u,side:T.BackSide,depthWrite:false,depthTest:false,vertexShader:'varying vec3 world;void main(){world=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position*6100.,1.);}',fragmentShader:skysource}));
+  const fallbackHill=new T.DataTexture(new Uint8Array([126,118]),1,1,T.RGFormat);fallbackHill.needsUpdate=true;this.u.relief.value=fallbackHill;
   this.add(sky,-1000);sky.name='Local sky';this.showLines=false;this.showNames=true;
  }
  add(o,order){o.frustumCulled=false;o.renderOrder=order;this.scene.add(o);return o}
@@ -128,9 +129,7 @@ export class NightSky{
   if(m.name==='DistrictGround'||m.name==='SchoolWhite'){o.userData.outer7=true;this.neighbors.push(o)}
   return false;
  }
- async load(){
-  const el=document.getElementById('starData'),compressed=Uint8Array.from(atob(el.textContent),c=>c.charCodeAt(0));el.remove();
-  const buffer=await new Response(new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+ async load(buffer){
   const relief=new T.DataTexture(new Uint8Array(buffer,buffer.byteLength-4096*208*2),4096,208,T.RGFormat,T.UnsignedByteType);
   relief.magFilter=relief.minFilter=T.LinearFilter;relief.wrapS=T.RepeatWrapping;relief.needsUpdate=true;this.u.relief.value=relief;
   const catalog=this.cat=makeCatalog(buffer);const {xyz,rate,attr,density}=catalog;
@@ -145,7 +144,7 @@ export class NightSky{
   this.lines=this.add(new T.LineSegments(lines,new T.ShaderMaterial({uniforms:this.u,blending:T.AdditiveBlending,depthTest:false,depthWrite:false,vertexShader:linesVertex,fragmentShader:'varying float fade;void main(){gl_FragColor=vec4(.132*fade,.259*fade,.36*fade,1.);}'})),-990);
   this.prepareLabels();this.regular(false);
  }
- regular(dusk){let u=this.u;u.light.value=1;u.twilight.value=dusk?1:0;u.darkness.value=u.darkFactor.value=u.astro.value=u.moonShow.value=u.lunarLight.value=0;this.labels.visible=this.stars.visible=this.lines.visible=this.planets.visible=false}
+ regular(dusk){let u=this.u;u.light.value=1;u.twilight.value=dusk?1:0;u.darkness.value=u.darkFactor.value=u.astro.value=u.moonShow.value=u.lunarLight.value=0;if(this.labels)this.labels.visible=this.stars.visible=this.lines.visible=this.planets.visible=false}
  prepareLabels(){
   const list=this.labelData=[];
   bodyNames.forEach((n,j)=>list.push({name:n,j,type:0}));
@@ -181,7 +180,7 @@ export class NightSky{
  }
  prepareFrame(scale){
   const u=this.u;u.px.value=scale;u.zoomScale.value=clamp(Math.sqrt(65/this.cam.fov),.77,2.3);
-  if(this.labels.visible){
+  if(this.labels?.visible){
    const g=this.labels.geometry.attributes.position;g.array.fill(2);
    const used=[],width=innerWidth,height=innerHeight,view=new T.Matrix4().multiplyMatrices(this.cam.projectionMatrix,this.cam.matrixWorldInverse),mul=width<720?.375:.43;
    for(let i=0;i<this.labelData.length;i++){

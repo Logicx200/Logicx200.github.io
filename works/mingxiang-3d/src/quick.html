@@ -1,0 +1,159 @@
+<style>
+#quick9{position:fixed;inset:0;z-index:9999;overflow:hidden;background:#f4f2e8;color:#112f41;font:14px/1.5 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;--m:clamp(10px,2vw,28px);--g:#146956;--s:0 3px 18px #213e4b22,0 0 0 1px #173e4714}
+#quick9[hidden],#quick9 [hidden]{display:none!important}
+#quick9 *{box-sizing:border-box}
+#quick9 button{display:inline-block;border:0;font:inherit;color:inherit;cursor:pointer;background:none;border-radius:9px;padding:0;touch-action:manipulation}
+#quick9 button:hover{filter:brightness(.91);background:#e1f2eb}
+#quick9 .qbox{position:absolute;z-index:1;left:var(--m);right:var(--m);max-width:348px;padding:13px;border-radius:17px;box-shadow:var(--s);background:#fffef9}
+#quick9 #q9fill.waiting{width:100%!important;background:linear-gradient(100deg,#376064 28%,#a3efd2 50%,#376064 72%) 0 0/220% 100%!important;animation:q9flow 1.7s linear infinite}
+@keyframes q9flow{to{background-position:-183.333% 0}}
+@media(max-width:590px){#quick9 .qbox{margin:auto}}
+@media(min-aspect-ratio:3/2) and (max-width:760px){#quick9 .qbox{max-width:286px}}
+#quick9 .qpin{position:absolute;top:0;left:0;white-space:nowrap;padding:0 7px;height:26px;font-size:13px;font-weight:600;background:#fffffff2;box-shadow:0 1px 4px #102f4340}
+</style><div id="quick9">
+<div class="qbox" style="bottom:max(var(--m),env(safe-area-inset-bottom));background:#112f41;color:white">
+<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600"><span style="font-size:12px;color:#92e4c5">● 导览已可用</span><span id="q9phase" role="status">三维准备中</span><span id="q9pct" style="margin-left:auto;color:#ffdb96;font-variant-numeric:tabular-nums">0%</span></div>
+<div style="margin:10px 0 7px;background:#365361;height:4px;border-radius:6px;overflow:hidden"><div id="q9fill" class="waiting" style="height:100%;width:0;background:#89ddba"></div></div>
+<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap">
+<span id="q9detail" style="flex:1 1 150px;font-size:12px;color:#d5e5e9;overflow-wrap:anywhere">正在连接 · 可先拖动地图或搜索楼号</span>
+<button hidden id="q9enter" style="padding:8px 13px;background:#ffda91;color:#112f41;font-weight:bold">进入三维</button>
+<button hidden id="q9retry" style="padding:8px 13px;background:#dbf7ed;color:#112f41">重新连接</button>
+</div></div>
+<div id="q9stage" style="position:absolute;inset:0;touch-action:none;user-select:none;cursor:grab;background:linear-gradient(90deg,#2065500a 1px,transparent 1px),linear-gradient(#2065500a 1px,transparent 1px),radial-gradient(ellipse,#dbe8da,transparent 80%);background-size:32px 32px,32px 32px,auto">
+<img draggable="false" alt="明向校区导览图，上北下南" style="display:block;position:absolute;left:0;top:0;pointer-events:none;width:1176.56px;height:1525px;max-width:none;transform-origin:0 0;border-radius:24px;box-shadow:0 0 0 2px #ffffffab,0 6px 55px #13392c20" src="data:image/webp;base64,FAST_MAP_HERE">
+</div>
+<div class="qbox" id="q9head" style="top:max(var(--m),env(safe-area-inset-top));z-index:2">
+<div style="display:flex;align-items:center;gap:9px;margin:0 2px 11px">
+<svg viewBox="0 0 32 32" style="height:30px;width:30px;background:#146956;border-radius:9px;fill:none;stroke:#fff;stroke-width:1.7" aria-hidden="true"><path d="M5 24h22M8 21v-8l8-5 8 5v8M12 15v6m8-6v6"/><path stroke="#ffda91" d="M16 12v9"/></svg>
+<strong style="font-size:18px;letter-spacing:1px">明向校区</strong><span style="font-size:12px;color:var(--g)">地图导览</span><a target="_blank" rel="noopener" href="README.html" style="color:#48616a;font-size:12px;margin-left:auto;text-decoration:none">项目说明 ↗</a>
+</div>
+<div style="display:flex;align-items:center;gap:10px;background:#eef3ef;border-radius:11px;padding:0 12px">
+<svg viewBox="0 0 20 20" style="fill:none;stroke:var(--g);stroke-width:2;width:18px;height:18px" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M13 13l5 5"/></svg>
+<input id="q9query" type="search" placeholder="搜索地点、学院或宿舍楼号" aria-label="搜索校内地点" autocomplete="off" enterkeyhint="search" style="height:41px;flex:1;min-width:0;border:none;color:#112f41;background:none;font:inherit;font-size:16px;padding:0">
+</div>
+<div id="q9hits" hidden style="position:absolute;left:0;right:0;top:calc(100% + 6px);max-height:min(42vh,330px);border-radius:14px;background:#fffef9;overflow:auto;overscroll-behavior:contain;box-shadow:var(--s);padding:7px"></div>
+</div>
+<div id="q9tools" style="position:absolute;right:var(--m);display:grid;text-align:center;align-items:center;background:#fffef9;box-shadow:var(--s);border-radius:14px;padding:3px;width:46px;color:#12384a">
+<div style="font:bold 11px/16px system-ui;padding:4px 0 8px;color:var(--g)">N<svg viewBox="0 0 20 20" style="display:block;width:20px;height:20px;margin:auto;stroke:none;fill:currentColor"><path d="M10 0L2 19l8-5Z"/><path fill="#cc9949" d="M10 0l8 19-8-5Z"/></svg></div>
+<button aria-label="放大" style="height:40px;font-size:22px">+</button>
+<button aria-label="缩小" style="height:40px;font-size:22px">−</button>
+<button style="height:40px;font-size:13px;color:var(--g);font-weight:bold">全览</button>
+</div></div>
+<script>(()=>{
+const pois=FAST_POIS_HERE;
+const q=window.quick9={active:false,selected:-1},$=s=>document.getElementById('q9'+s),root=document.getElementById('quick9'),map=$('stage'),img=map.firstElementChild,head=$('head'),foot=root.firstElementChild,tools=$('tools'),input=$('query'),hits=$('hits');
+const mark=()=>q.active=true;
+for(const e of ['pointerdown','wheel','input','focusin','click','keydown'])root.addEventListener(e,mark,true);
+const main='图书馆 明向湖 南门 体育馆 东门 西门 行政主楼 新建北区 双田径场'.split(' '),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const items=pois.map(([id,name,x,y,cat,alias])=>{
+ const el=document.createElement('button'),dot=document.createElement('i'),key=main.includes(name),dorm=cat==='宿舍';
+ el.className='qpin';el.title=name;el.textContent=dorm?name.replace(/^.*?(\d+号楼)$/,'$1'):name;
+ dot.style.cssText='position:absolute;left:50%;margin-left:-5px;width:10px;height:10px;border:2px solid white;border-radius:50%;box-shadow:0 1px 4px #1236';
+ el.append(dot);map.append(el);
+ const rank=key?0:cat==='单体'?5:cat==='地形'||name.includes('入口')?4:dorm?3:name.length>9?2:1;
+ return {id,name,x:x-190,y:y-213.125,cat,alias,el,dot,key,rank};
+}).sort((a,b)=>a.rank-b.rank);
+let W,H,X,Y,S,fit,cx,cy,chosen,frame,blocks;
+function layout(){
+ if(root.hidden)return;
+ W=map.clientWidth;H=map.clientHeight;
+ const wide=W>590&&W>H*(W>760?1.14:1.49),rect=head.getBoundingClientRect(),t=wide?0:rect.bottom,b=wide?H:foot.offsetTop,h=Math.max(100,b-t);
+ hits.style.maxHeight=clamp(foot.offsetTop-rect.bottom-12,90,330)+'px';
+ const ox=cx,oy=cy;
+ cx=wide?W/2+clamp(rect.right+H*.39-W/2,0,W*.18):W/2;cy=t+h/2;
+ fit=Math.min((Math.min(cx,W-cx)*2-12)/1176.56,(h-12)/1525);
+ tools.hidden=h<128;tools.firstElementChild.hidden=h<184;
+ tools.style.top=cy-tools.offsetHeight/2+'px';
+ blocks=[head,foot,tools].map(e=>e.getBoundingClientRect());
+ if(!S||!q.active){S=Math.min(W*1.13/1176.56,h/1280);X=cx-588*S;Y=cy-793*S}
+ else{X+=cx-ox;Y+=cy-oy}
+ render();
+}
+function render(){
+ frame=0;S=clamp(S,fit,Math.max(2,fit*6));
+ X=clamp(X,cx-1176.56*S,cx);Y=clamp(Y,cy-1525*S,cy);
+ img.style.transform=`translate(${X}px,${Y}px) scale(${S})`;
+ const boxes=blocks.slice();
+ for(const p of chosen?[chosen,...items]:items){
+  const {el,dot,key,rank}=p,sel=chosen===p;
+  if(p.drawn===boxes)continue;p.drawn=boxes;
+  const x=X+p.x*S,y=Y+p.y*S,w=p.w;
+  let show=false;
+  if((sel||S>=[0,0,.38,.46,.73,1.1][rank])&&x>4&&x<W-4&&y>5&&y<H-5){
+   const left=clamp(x-w/2,5,W-w-5),right=left+w;
+   for(const above of [true,false]){
+    const top=above?y-33:y-5,bottom=top+38;
+    if(top<3||bottom>H-3||boxes.some(r=>left<r.right+5&&right>r.left-5&&top<r.bottom+4&&bottom>r.top-4))continue;
+    boxes.push({left,right,top,bottom});show=true;
+    el.style.transform=`translate(${Math.round(left)}px,${Math.round(above?y-33:y+7)}px)`;
+    el.style.background=sel?'#112f41':key?'#146956':'';el.style.color=key||sel?'#fff':'';
+    dot.style.left=x-left+'px';dot.style.top=above?'28px':'-12px';
+    dot.style.background=key||sel?'#efb54c':'#146956';dot.style.transform=sel?'scale(1.6)':'';
+    break;
+   }
+  }
+  el.hidden=!show;
+ }
+}
+function queue(){if(!frame)frame=requestAnimationFrame(render)}
+function zoom(x,y,k,dx=0,dy=0){
+ const n=clamp(S*k,fit,Math.max(2,fit*6));
+ X=x+(X-x)*n/S+dx;Y=y+(Y-y)*n/S+dy;S=n;queue();
+}
+function close(){hits.hidden=true;input.blur()}
+function pick(p,move){
+ mark();close();chosen=p;q.selected=p.id;input.value=p.name;
+ if(move){S=Math.max(.8,S);X=cx-p.x*S;Y=cy-p.y*S}
+ render();
+ if(!move&&p.el.hidden){X=cx-p.x*S;Y=cy-p.y*S;render()}
+}
+q.reset=()=>{chosen=null;q.selected=-1;input.value='';hits.hidden=true;first=null};
+function norm(v){return (v||'').normalize('NFKC').toLowerCase().replace(/公寓|宿舍|[\s·#号栋楼座-]/g,'').replace(/^0+(?=\d)/,'')}
+let first;
+function search(){
+ chosen=null;q.selected=-1;queue();const str=input.value.trim(),s=norm(str),num=s.match(/\d+/)?.[0],list=[];
+ hits.replaceChildren();hits.hidden=!str;first=null;if(!str)return;
+ for(const p of items){
+  const n=norm(p.name),a=norm(p.alias),raw=p.name+' '+p.cat+' '+p.alias;
+  if(num&&!raw.match(/\d+/g)?.includes(num))continue;
+  const dorm=num&&/\d+号楼$/.test(p.name)&&!p.name.includes('入口');
+  const score=!s?(raw.includes(str)?4:0):n===s?1:dorm&&(n+a).includes(s.replace(num,''))?2:n.includes(s)?3:a.includes(s)||raw.includes(str)?4:0;
+  if(score)list.push([score,p]);
+ }
+ for(const [,p] of list.sort((a,b)=>a[0]-b[0])){
+  if(!first)first=p;
+  const el=document.createElement('button');el.style.cssText='display:block;width:100%;text-align:left;white-space:normal;padding:11px';
+  el.textContent=p.name+(p.cat?' · '+p.cat:'');el.onclick=()=>pick(p,true);hits.append(el);
+ }
+ if(!first)hits.textContent='未找到地点，试试“图书馆”或“12号楼”';hits.scrollTop=0;
+}
+input.oninput=search;input.onfocus=()=>{if(input.value===chosen?.name)input.select();search()};
+input.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter'&&first)pick(first,true);if(e.key==='Escape')close()};
+root.addEventListener('pointerdown',e=>{if(!head.contains(e.target))close()});
+const pts=new Map();let tap;
+function gesture(){const [a,b=a]=pts.values();return [(a.x+b.x)/2,(a.y+b.y)/2,Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))]}
+map.onpointerdown=e=>{
+ if(e.button!==0)return;
+ map.setPointerCapture(e.pointerId);pts.set(e.pointerId,e);tap=pts.size===1?e:null;map.style.cursor='grabbing';
+};
+map.onpointermove=e=>{
+ if(!pts.has(e.pointerId))return;
+ if(tap&&Math.hypot(e.x-tap.x,e.y-tap.y)<5)return;
+ tap=null;const [x,y,d]=gesture();pts.set(e.pointerId,e);const [a,b,r]=gesture();zoom(x,y,r/d,a-x,b-y);
+};
+map.onpointerup=map.onpointercancel=map.onlostpointercapture=e=>{
+ if(!pts.delete(e.pointerId))return;
+ if(tap&&e.type==='pointerup'){
+  let hit=items.find(p=>p.el.contains(tap.target)),d=19;
+  if(!hit)for(const p of items){const r=Math.hypot(e.x-X-p.x*S,e.y-Y-p.y*S);if(r<d){hit=p;d=r}}
+  if(hit)pick(hit,false);
+ }
+ tap=null;if(!pts.size)map.style.cursor='grab';
+};
+map.onclick=e=>{if(!e.detail){const p=items.find(p=>p.el.contains(e.target));if(p)pick(p,false)}};
+map.onwheel=e=>{e.preventDefault();zoom(e.x,e.y,Math.exp(-clamp(e.deltaY*(e.deltaMode ? .04 : .002),-.6,.6)))};
+const [plus,minus,home]=tools.querySelectorAll('button');plus.onclick=()=>zoom(cx,cy,1.35);minus.onclick=()=>zoom(cx,cy,1/1.35);
+home.onclick=()=>{S=fit;X=cx-588*S;Y=cy-762*S;render()};
+for(const p of items)p.w=p.el.offsetWidth;
+layout();const ro=new ResizeObserver(layout);[root,head,foot].forEach(e=>ro.observe(e));
+})();</script>
